@@ -1,6 +1,8 @@
-import os;p,=os.listdir('/input');a=[*open('/input/'+p)];i=1;o=''
-while a[i:]:
- r,c=map(int,a[i].split());i+=r+1;g=''.join(a[i-r:i])+'#'*-~c;e=g.find('E');q=v={g.find('S')};d=0
- while q and e not in q:q={x+d for x in q for d in(1,-1,~c,-~c)if g[x+d]>'#'}-v;v|=q;d+=1
+import glob
+n=glob.glob('/input/*')[0]
+a=open(n).readlines()[1:];o=''
+while a:
+ R,C=map(int,a.pop(0).split());g=''.join(a[:R])+'#'*C;a=a[R:];v=q={g.index('S')};d=0;e=g.index('E')
+ while q and e not in q:q={j+k for j in q for k in(1,-1,~C,-~C)if g[j+k]>'#'}-v;v|=q;d+=1
  o+=f'{q and d or-1}\n'
-open(f'/output/{p[:-3]}.out','w').write(o)
+open('/output/'+n[7:-2]+'out','w').write(o)
